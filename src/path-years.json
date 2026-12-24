@@ -1,0 +1,15 @@
+{
+  "status": "awaiting_input",
+  "note": "Годы этапов пути. Пока не переданы ferzin — везде null, на странице честно выводится «год уточняется». Числа не выдумываются. Как появятся: вписать сюда и в PATH_DATA (path.js) или сказать в чате.",
+  "format": {
+    "start": "год начала этапа (число) или null",
+    "end": "год окончания этапа (число) или null; если этап длится один год — равен start или null"
+  },
+  "stages": [
+    { "id": "slesar", "num": "01", "title": "Слесарь", "start": null, "end": null },
+    { "id": "cnc", "num": "02", "title": "Станочник ЧПУ трубогиба", "start": null, "end": null },
+    { "id": "engineer", "num": "03", "title": "Инженер-машиностроитель", "start": null, "end": null },
+    { "id": "kamaz", "num": "04", "title": "Руководитель проектов в робототехнике (КАМАЗ)", "start": null, "end": null },
+    { "id": "vibe", "num": "05", "title": "Vibe-кодер", "start": null, "end": null }
+  ]
+}

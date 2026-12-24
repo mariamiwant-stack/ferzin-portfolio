@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ferzin — vibe-кодер: собираю рабочие штуки за пару дней</title>
+<meta name="description" content="Портфолио ferzin: грант «Умник 2025», баг в Whitebird, BLE-сниффер, проект для КАМАЗа на 500 млн ₽ и 1000 знаков π. Фото, документы, живая консоль.">
+<meta name="theme-color" content="#0b0d10">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="ferzin — vibe-кодер">
+<meta property="og:description" content="Собираю рабочие штуки: сервисы, ботов, дашборды. Обычно пара дней.">
+<meta property="og:image" content="assets/og-image.svg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ferzin — vibe-кодер">
+<meta name="twitter:description" content="Собираю рабочие штуки: сервисы, ботов, дашборды. Обычно пара дней.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0d10'/%3E%3Ctext x='6' y='23' font-family='monospace' font-weight='700' font-size='20' fill='%23ff5a1f'%3Ef%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="path.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"ferzin","jobTitle":"Vibe-coder, разработчик","email":"mailto:f.ilyaspb@yandex.ru","sameAs":["https://github.com/mariamiwant-stack","https://t.me/ferzon_club"],"knowsAbout":["Fullstack-разработка","Кибербезопасность","Робототехника","Bluetooth Low Energy","ИИ-ассистированная разработка"],"award":["Грант «Умник 2025»","Победитель школы мнемотехник «Advance»"]}
+</script>
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('ferzin-theme');if(t==='light'||t==='retro'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<header class="top">
+  <div class="container top-in">
+    <a class="logo" href="#top" aria-label="ferzin — наверх">ferzin<i>.</i><span class="logo-sub">дело № 01</span></a>
+    <nav class="nav" aria-label="Разделы страницы">
+      <a href="#proof">Цифры</a>
+      <a href="#track">Путь</a>
+      <a href="#about">Личное</a>
+      <a href="#stack">Стек</a>
+      <a href="#cases">Кейсы</a>
+      <a href="#services">Услуги</a>
+      <a href="#console">Консоль</a>
+      <a href="#contact">Контакт</a>
+    </nav>
+    <div class="themes" role="group" aria-label="Тема оформления">
+      <button type="button" data-theme-btn="dark" aria-pressed="true">тёмная</button>
+      <button type="button" data-theme-btn="light" aria-pressed="false">светлая</button>
+      <button type="button" data-theme-btn="retro" aria-pressed="false">ретро</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="status"><span class="pulse" aria-hidden="true"></span>на связи · беру задачи</p>
+        <h1 class="hero-name" id="heroTitle"><span class="hero-name-text" id="heroName">ferzin</span><span class="caret" aria-hidden="true"></span></h1>
+        <p class="hero-offer" id="heroOffer">Собираю рабочие штуки: сервисы, ботов, дашборды. Обычно пара дней. Не потому что гений — просто не трачу неделю на то, что ИИ закрывает за вечер.</p>
+        <p class="hero-sub">Два года в коде. До этого — цех, ЧПУ и робототехника, где за кривой чертёж бьют по рукам. Теперь так же проверяю то, что пишет нейросеть.</p>
+        <p class="hero-proof"><b>грант «Умник 2025»</b> · 500 млн ₽ на КАМАЗе · баг в Whitebird</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary magnet" href="https://t.me/ferzon_club" target="_blank" rel="noopener noreferrer">Написать в Telegram ↗</a>
+          <a class="btn btn-ghost" href="#cases">Что я собрал ↓</a>
+        </div>
+        <p class="hero-links"><a href="https://t.me/ferzon_club" target="_blank" rel="noopener noreferrer">@ferzon_club</a> · <a href="mailto:f.ilyaspb@yandex.ru">f.ilyaspb@yandex.ru</a> · <a href="https://github.com/mariamiwant-stack" target="_blank" rel="noopener noreferrer">github.com/mariamiwant-stack</a></p>
+      </div>
+
+      <div class="workbench">
+        <div class="stage" aria-label="Вращающаяся деталь, выточенная на станке: вал с фланцем и проточками. Если 3D недоступно — показан эскиз.">
+          <div class="stage-meta" aria-hidden="true"><span>деталь · вал-фланец</span><span>Ø 148 · партия 01</span></div>
+          <div class="part" id="part">
+            <canvas id="partCanvas" aria-hidden="true"></canvas>
+            <svg class="part-poster" viewBox="0 0 300 200" aria-hidden="true" focusable="false">
+              <line x1="34" y1="100" x2="266" y2="100" class="p-axis" stroke-dasharray="6 5"/>
+              <path d="M64 62 H112 V74 H142 V58 H188 V74 H206 V88 H230 V112 H206 V126 H188 V142 H142 V126 H112 V138 H64 Z" class="p-shape"/>
+              <path d="M64 62 L50 70 V130 L64 138 M230 88 L242 95 V105 L230 112" class="p-edge"/>
+              <text x="34" y="28" class="s-t">ЭСКИЗ · СТАЛЬ 40Х</text>
+              <text x="34" y="186" class="s-t">3D включится, когда будет можно</text>
+            </svg>
+          </div>
+          <div class="stage-foot" aria-hidden="true"><span>сталь 40Х</span><span class="stage-live"><i></i>рендер в браузере</span></div>
+        </div>
+
+        <div class="term" role="img" aria-label="Терминал: цех, ЧПУ, роботы, код. Два года в разработке. Беру боты, сервисы, дашборды. Статус: на связи.">
+          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><b>ferzin@dev — zsh</b></div>
+          <pre class="term-body" id="termBody" aria-hidden="true"></pre>
+        </div>
+
+        <div class="vibe">
+          <div class="vibe-head">
+            <label for="vibeRange">Вайб-метр</label>
+            <output id="vibeOut" for="vibeRange">50 · рабочий режим</output>
+          </div>
+          <input id="vibeRange" type="range" min="0" max="100" step="1" value="50" aria-describedby="vibeHint">
+          <div class="vibe-scale" aria-hidden="true"><span>инженерия</span><span>вайб</span></div>
+          <p class="vibe-hint" id="vibeHint">Рабочий режим: вкус, скорость и код, который не стыдно открыть через полгода.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ДОКАЗАТЕЛЬСТВА ================= -->
+  <section class="sec" id="proof" aria-labelledby="proofTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <p class="sec-no">раздел 01 · доказательства</p>
+          <h2 class="h2" id="proofTitle">Цифры есть. Документы покажу.</h2>
+        </div>
+        <p class="lead">Грант, найденный баг, завод и проект на полмиллиарда. Всё это не со слов: сканы и фото лежат в деле, а что где — написано прямо на слотах.</p>
+      </div>
+
+      <div class="metrics reveal">
+        <div class="metric">
+          <span class="metric-num" data-count="2">2</span>
+          <span class="metric-unit">года в разработке</span>
+          <p>Fullstack, кибербез, робототехника.</p>
+        </div>
+        <div class="metric">
+          <span class="metric-num" data-count="500">500</span>
+          <span class="metric-unit">млн ₽</span>
+          <p>Проект для КАМАЗа в Набережных Челнах. Вёл его руками.</p>
+        </div>
+        <div class="metric">
+          <span class="metric-num" data-count="1000">1000</span>
+          <span class="metric-unit">знаков π</span>
+          <p>Меньше чем за два часа. И это не про фотографическую память, а про метод.</p>
+        </div>
+        <div class="metric">
+          <span class="metric-num" data-count="1">1</span>
+          <span class="metric-unit">из 100</span>
+          <p>Лучший на потоке школы мнемотехник «Advance».</p>
+        </div>
+      </div>
+
+      <div class="vault reveal" role="group" aria-label="Документы и сканы" style="margin-top:20px">
+        <figure class="media-item" data-slot="certs:0" data-kind="cert">
+          <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть документ: Диплом гранта «Умник 2025»">
+            <span class="media-box">
+              <span class="slot" aria-hidden="true">
+                <span class="slot-k">скан · слот 01</span>
+                <span class="slot-t">Диплом гранта «Умник 2025»</span>
+                <span class="slot-n">assets/media/certs/</span>
+              </span>
+            </span>
+          </button>
+          <figcaption><span class="cap-num">документ</span><span class="cap-text">Диплом гранта «Умник 2025»</span></figcaption>
+        </figure>
+        <figure class="media-item" data-slot="certs:1" data-kind="cert">
+          <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть документ: Диплом школы мнемотехник «Advance»">
+            <span class="media-box">
+              <span class="slot" aria-hidden="true">
+                <span class="slot-k">скан · слот 02</span>
+                <span class="slot-t">Диплом школы мнемотехник «Advance»</span>
+                <span class="slot-n">assets/media/certs/</span>
+              </span>
+            </span>
+          </button>
+          <figcaption><span class="cap-num">документ</span><span class="cap-text">Диплом школы мнемотехник «Advance»</span></figcaption>
+        </figure>
+        <figure class="media-item" data-slot="certs:2" data-kind="cert">
+          <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть документ: Благодарственное письмо от Whitebird">
+            <span class="media-box">
+              <span class="slot" aria-hidden="true">
+                <span class="slot-k">скан · слот 03</span>
+                <span class="slot-t">Благодарственное письмо от Whitebird</span>
+                <span class="slot-n">assets/media/certs/</span>
+              </span>
+            </span>
+          </button>
+          <figcaption><span class="cap-num">документ</span><span class="cap-text">Благодарственное письмо от Whitebird</span></figcaption>
+        </figure>
+      </div>
+      <div class="vault-extra" data-extra="certs"></div>
+    </div>
+  </section>
+
+  <!-- ================= ПУТЬ ================= -->
+  <section class="sec" id="track" aria-labelledby="trackTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <p class="sec-no">раздел 02 · путь</p>
+          <h2 class="h2" id="trackTitle">От станка до кода</h2>
+        </div>
+        <p class="lead">Слесарь, ЧПУ, машиностроение, робототехника — потом разработка. Кажется, что вразнобой? Нет. Везде одно и то же: надо, чтобы работало. Теперь это маршрут: пять станций, на каждой можно сделать операцию и поставить штамп.</p>
+      </div>
+
+      <div class="path" id="path">
+        <div class="path-bar reveal">
+          <div class="path-meter">
+            <span class="path-meter-k">прогресс пути</span>
+            <div class="path-progress" id="pathProgress" role="progressbar" aria-label="Пройдено станций" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="0 из 5 станций">
+              <span class="path-progress-fill" id="pathProgressFill"></span>
+            </div>
+            <span class="path-meter-v" id="pathCount">0 / 5 станций</span>
+          </div>
+          <div class="path-xp" aria-label="Опыт"><span class="path-xp-num" id="pathXp">0</span><span class="path-xp-unit">XP</span></div>
+          <button type="button" class="path-reset" id="pathReset" hidden>Пройти заново</button>
+        </div>
+
+        <div class="path-rail reveal" aria-hidden="true">
+          <div class="path-rail-track">
+            <span class="path-rail-line"></span>
+            <span class="path-rail-fill" id="pathRailFill"></span>
+            <span class="path-rail-tick" style="--i:0"><b>01</b></span>
+            <span class="path-rail-tick" style="--i:1"><b>02</b></span>
+            <span class="path-rail-tick" style="--i:2"><b>03</b></span>
+            <span class="path-rail-tick" style="--i:3"><b>04</b></span>
+            <span class="path-rail-tick" style="--i:4"><b>05</b></span>
+            <div class="path-blank" id="pathBlank" data-progress="0">
+              <svg viewBox="0 0 64 40" focusable="false">
+                <rect class="bp-body" x="16" y="10" width="36" height="20" rx="3"/>
+                <rect class="bp-step bp1" x="8" y="14" width="9" height="12" rx="2"/>
+                <rect class="bp-step bp2" x="22" y="4" width="9" height="32" rx="2"/>
+                <rect class="bp-step bp3" x="36" y="11" width="8" height="18" rx="2"/>
+                <rect class="bp-step bp4" x="49" y="6" width="7" height="28" rx="2"/>
+                <circle class="bp-dot" cx="14" cy="20" r="2"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <ol class="path-stations" id="pathStations" aria-label="Станции пути">
+
+          <!-- 01 · СЛЕСАРЬ -->
+          <li class="station reveal" data-station="slesar" id="station-slesar">
+            <div class="station-top">
+              <span class="station-num" aria-hidden="true">01</span>
+              <div class="station-head">
+                <p class="station-years" data-years>год уточняется</p>
+                <h3 class="station-name" id="station-slesar-name">Слесарь</h3>
+              </div>
+              <span class="station-state" data-state>в очереди</span>
+            </div>
+            <p class="station-fact">Гаечный ключ, напильник, цех. Тут я выучил главное: «примерно» не считается.</p>
+            <div class="station-game" role="group" aria-labelledby="op-slesar">
+              <p class="op-k" id="op-slesar">операция 01 · допуск</p>
+              <p class="op-task">Заготовка Ø 10.0 мм. Оставь 7.0 мм — допуск ±0.2.</p>
+              <div class="op-play">
+                <div class="op-stage" aria-hidden="true">
+                  <svg viewBox="0 0 200 90" class="op-svg" focusable="false">
+                    <line x1="14" y1="14" x2="186" y2="14" class="op-guide" stroke-dasharray="4 4"/>
+                    <rect id="slesarShaft" class="op-part-fill" x="28" y="27" width="144" height="36" rx="3"/>
+                    <line x1="100" y1="8" x2="100" y2="82" class="op-guide" stroke-dasharray="3 3"/>
+                    <text x="14" y="86" class="op-txt">ДЕТАЛЬ · Ø 10 → 7.0 ± 0.2</text>
+                    <text id="slesarDim" x="186" y="10" text-anchor="end" class="op-txt op-txt--accent">0.0 мм</text>
+                  </svg>
+                </div>
+                <div class="op-controls">
+                  <div class="op-range">
+                    <label class="op-range-k" for="slesarRange">оставить, мм</label>
+                    <span class="op-range-row">
+                      <input id="slesarRange" type="range" min="0" max="10" step="0.1" value="0" aria-describedby="slesarHint">
+                      <output id="slesarOut" for="slesarRange">0.0</output>
+                    </span>
+                  </div>
+                </div>
+                <p class="op-hint" id="slesarHint" role="status">Крути ползунок (или жми стрелки): толще — сними ещё, тоньше — перебор.</p>
+              </div>
+              <div class="op-success" hidden>
+                <p class="stamp" aria-hidden="true">Допуск в норме</p>
+                <p class="op-success-t">+100 XP · штамп в деле</p>
+              </div>
+            </div>
+          </li>
+
+          <!-- 02 · ЧПУ-ТРУБОГИБ -->
+          <li class="station reveal" data-station="cnc" id="station-cnc">
+            <div class="station-top">
+              <span class="station-num" aria-hidden="true">02</span>
+              <div class="station-head">
+                <p class="station-years" data-years>год уточняется</p>
+                <h3 class="station-name" id="station-cnc-name">Станочник ЧПУ трубогиба</h3>
+              </div>
+              <span class="station-state" data-state>в очереди</span>
+            </div>
+            <p class="station-fact">Настраивал станок и держал допуск. Брак видно сразу — врать не получится.</p>
+            <div class="station-game" role="group" aria-labelledby="op-cnc">
+              <p class="op-k" id="op-cnc">операция 02 · угол гиба</p>
+              <p class="op-task">Труба по чертежу: 90°, допуск ±1°. Настрой трубогиб.</p>
+              <div class="op-play">
+                <div class="op-stage" aria-hidden="true">
+                  <svg viewBox="0 0 200 90" class="op-svg" focusable="false">
+                    <line x1="20" y1="68" x2="184" y2="68" class="op-guide" stroke-dasharray="4 4"/>
+                    <polyline id="cncPipe" class="op-part" points="26,68 108,68 108,10"/>
+                    <circle cx="108" cy="68" r="3" class="op-node"/>
+                    <text id="cncAngleText" x="120" y="26" class="op-txt op-txt--accent">50°</text>
+                    <text x="14" y="14" class="op-txt">ТРУБА · ЦЕЛЬ 90° ± 1°</text>
+                  </svg>
+                </div>
+                <div class="op-controls">
+                  <div class="op-range">
+                    <label class="op-range-k" for="cncRange">угол гиба, °</label>
+                    <span class="op-range-row">
+                      <input id="cncRange" type="range" min="0" max="180" step="1" value="50" aria-describedby="cncHint">
+                      <output id="cncOut" for="cncRange">50°</output>
+                    </span>
+                  </div>
+                </div>
+                <p class="op-hint" id="cncHint" role="status">Недогнул: 50°, по чертежу 90° ± 1°. Дожимай ползунок.</p>
+              </div>
+              <div class="op-success" hidden>
+                <p class="stamp" aria-hidden="true">Партия принята</p>
+                <p class="op-success-t">+150 XP · штамп в деле</p>
+              </div>
+            </div>
+          </li>
+
+          <!-- 03 · ИНЖЕНЕР -->
+          <li class="station reveal" data-station="engineer" id="station-engineer">
+            <div class="station-top">
+              <span class="station-num" aria-hidden="true">03</span>
+              <div class="station-head">
+                <p class="station-years" data-years>год уточняется</p>
+                <h3 class="station-name" id="station-engineer-name">Инженер-машиностроитель</h3>
+              </div>
+              <span class="station-state" data-state>в очереди</span>
+            </div>
+            <p class="station-fact">Чертежи, расчёты, технология. Учился объяснять железу, что ему делать.</p>
+            <div class="station-game" role="group" aria-labelledby="op-engineer">
+              <p class="op-k" id="op-engineer">операция 03 · чертёж</p>
+              <p class="op-task">В спецификации отверстие Ø 48. В чертеже одна зона врёт — найди её.</p>
+              <div class="op-play">
+                <div class="op-stage" aria-hidden="true">
+                  <svg viewBox="0 0 200 90" class="op-svg" focusable="false">
+                    <rect x="30" y="24" width="118" height="50" rx="3" class="op-part-fill"/>
+                    <circle cx="89" cy="49" r="12" class="op-part"/>
+                    <line x1="89" y1="18" x2="89" y2="80" class="op-guide" stroke-dasharray="3 3"/>
+                    <text x="89" y="13" text-anchor="middle" class="op-txt">A · 120</text>
+                    <text x="106" y="34" class="op-txt">B · Ø 84</text>
+                    <text x="152" y="48" class="op-txt">C · 12</text>
+                    <text x="14" y="86" class="op-txt">СПЕЦ: 120 × 80 × 12 · Ø 48</text>
+                  </svg>
+                </div>
+                <div class="op-controls op-zones" role="group" aria-label="Зоны чертежа">
+                  <button type="button" class="op-zone" data-zone="A">A · плита 120 × 80</button>
+                  <button type="button" class="op-zone" data-zone="B">B · отверстие Ø 84</button>
+                  <button type="button" class="op-zone" data-zone="C">C · толщина 12</button>
+                </div>
+                <p class="op-hint" id="engineerHint" role="status">Сверь три размера с спецификацией и нажми на ту зону, где ошибка.</p>
+              </div>
+              <div class="op-success" hidden>
+                <p class="stamp" aria-hidden="true">Чертёж принят</p>
+                <p class="op-success-t">+200 XP · штамп в деле</p>
+              </div>
+            </div>
+          </li>
+<!-- 04 · КАМАЗ -->
+          <li class="station reveal" data-station="kamaz" id="station-kamaz">
+            <div class="station-top">
+              <span class="station-num" aria-hidden="true">04</span>
+              <div class="station-head">
+                <p class="station-years" data-years>год уточняется</p>
+                <h3 class="station-name" id="station-kamaz-name">Руководитель проектов в робототехнике</h3>
+              </div>
+              <span class="station-state" data-state>в очереди</span>
+            </div>
+            <p class="station-fact">ПАО «КАМАЗ», Набережные Челны. 500 млн ₽ и куча людей, с которыми надо договориться.</p>
+            <div class="station-game" role="group" aria-labelledby="op-kamaz">
+              <p class="op-k" id="op-kamaz">операция 04 · бюджет</p>
+              <p class="op-task">Раздели 500 млн: резерв 5–15%, конструкция и производство — не меньше 25% каждая.</p>
+              <div class="op-play">
+                <div class="op-controls op-budget">
+                  <div class="op-range">
+                    <label class="op-range-k" for="budgetDesign">конструкция</label>
+                    <span class="op-range-row">
+                      <input id="budgetDesign" type="range" min="0" max="500" step="5" value="200" aria-describedby="kamazHint">
+                      <output id="budgetDesignOut" for="budgetDesign">200 млн</output>
+                    </span>
+                  </div>
+                  <div class="op-range">
+                    <label class="op-range-k" for="budgetProd">производство</label>
+                    <span class="op-range-row">
+                      <input id="budgetProd" type="range" min="0" max="500" step="5" value="200" aria-describedby="kamazHint">
+                      <output id="budgetProdOut" for="budgetProd">200 млн</output>
+                    </span>
+                  </div>
+                  <div class="op-range">
+                    <label class="op-range-k" for="budgetReserve">резерв</label>
+                    <span class="op-range-row">
+                      <input id="budgetReserve" type="range" min="0" max="500" step="5" value="100" aria-describedby="kamazHint">
+                      <output id="budgetReserveOut" for="budgetReserve">100 млн · 20%</output>
+                    </span>
+                  </div>
+                </div>
+                <p class="op-hint" id="kamazHint" role="status">Резерв 20% — больше 15%. Сдвинь ползунки: сумма всегда 500 млн.</p>
+              </div>
+              <div class="op-success" hidden>
+                <p class="stamp" aria-hidden="true">Проект принят</p>
+                <p class="op-success-t">+250 XP · штамп в деле</p>
+              </div>
+            </div>
+          </li>
+
+          <!-- 05 · VIBE-КОДЕР -->
+          <li class="station reveal" data-station="vibe" id="station-vibe">
+            <div class="station-top">
+              <span class="station-num" aria-hidden="true">05</span>
+              <div class="station-head">
+                <p class="station-years" data-years>год уточняется</p>
+                <h3 class="station-name" id="station-vibe-name">Vibe-кодер</h3>
+              </div>
+              <span class="station-state" data-state>в очереди</span>
+            </div>
+            <p class="station-fact">То же самое, только теперь из кода: сайты, боты, дашборды. И быстрее.</p>
+            <div class="station-game" role="group" aria-labelledby="op-vibe">
+              <p class="op-k" id="op-vibe">операция 05 · прототип</p>
+              <p class="op-task">Разложи чипы по слотам: интерфейс, логика, ИИ. Лишние — не отсюда.</p>
+              <div class="op-play">
+                <div class="op-controls">
+                  <div class="proto-slots" role="group" aria-label="Слоты прототипа">
+                    <button type="button" class="proto-slot" data-slot="ui" data-slot-name="Интерфейс" aria-label="Слот: Интерфейс — пусто"><span class="proto-slot-k">Интерфейс</span><span class="proto-slot-v" data-slot-val>пусто</span></button>
+                    <button type="button" class="proto-slot" data-slot="logic" data-slot-name="Логика" aria-label="Слот: Логика — пусто"><span class="proto-slot-k">Логика</span><span class="proto-slot-v" data-slot-val>пусто</span></button>
+                    <button type="button" class="proto-slot" data-slot="ai" data-slot-name="ИИ" aria-label="Слот: ИИ — пусто"><span class="proto-slot-k">ИИ</span><span class="proto-slot-v" data-slot-val>пусто</span></button>
+                  </div>
+                  <div class="proto-chips" role="group" aria-label="Чипы: выбери чип, потом слот">
+                    <button type="button" class="chip proto-chip" data-for="ui" aria-pressed="false">Экран и кнопки</button>
+                    <button type="button" class="chip proto-chip" data-for="logic" aria-pressed="false">Сервер и база</button>
+                    <button type="button" class="chip proto-chip" data-for="ai" aria-pressed="false">LLM-агент</button>
+                    <button type="button" class="chip proto-chip" data-for="none" aria-pressed="false">Напильник по металлу</button>
+                    <button type="button" class="chip proto-chip" data-for="none" aria-pressed="false">Трубогиб</button>
+                    <button type="button" class="chip proto-chip" data-for="none" aria-pressed="false">Печать штампа</button>
+                  </div>
+                </div>
+                <p class="op-hint" id="vibeHint" role="status">Сначала выбери чип, потом слот. Клавиатура: Tab и Enter.</p>
+              </div>
+              <div class="op-success" hidden>
+                <p class="stamp" aria-hidden="true">Прототип готов</p>
+                <p class="op-success-t">+300 XP · штамп в деле</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <div class="path-final" id="pathFinal" hidden>
+          <div class="path-final-main">
+            <p class="path-final-k">итог пути</p>
+            <p class="path-final-title" id="pathFinalTitle">Путь пройден · 1000 XP</p>
+            <p class="path-final-t">Пять станций, пять штампов. В консоли открылась команда <code>path</code> — набери её в разделе «Консоль».</p>
+          </div>
+          <p class="stamp stamp--big" aria-hidden="true">Дело закрыто</p>
+          <div class="path-final-actions">
+            <a class="btn btn-primary" href="#console">Открыть консоль ↓</a>
+            <a class="btn btn-ghost" href="#contact">Обсудить задачу ↗</a>
+          </div>
+        </div>
+        <p class="visually-hidden" id="pathLive" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="track-media reveal">
+        <figure class="media-item" data-slot="kamaz:0" data-kind="photo">
+          <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть фото: Производство или КАМАЗ — кадр, который можно показывать">
+            <span class="media-box">
+              <span class="slot" aria-hidden="true">
+                <span class="slot-k">фотохроника · слот 01</span>
+                <span class="slot-t">Производство или КАМАЗ — кадр, который можно показывать</span>
+                <span class="slot-n">assets/media/kamaz/</span>
+              </span>
+            </span>
+          </button>
+          <figcaption><span class="cap-num">фото 01</span><span class="cap-text">Производство или КАМАЗ — кадр, который можно показывать</span></figcaption>
+        </figure>
+        <figure class="media-item" data-slot="kamaz:1" data-kind="photo">
+          <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть фото: Ещё один кадр с проекта">
+            <span class="media-box">
+              <span class="slot" aria-hidden="true">
+                <span class="slot-k">фотохроника · слот 02</span>
+                <span class="slot-t">Ещё один кадр с проекта</span>
+                <span class="slot-n">assets/media/kamaz/</span>
+              </span>
+            </span>
+          </button>
+          <figcaption><span class="cap-num">фото 02</span><span class="cap-text">Ещё один кадр с проекта</span></figcaption>
+        </figure>
+      </div>
+      <div class="track-extra" data-extra="kamaz"></div>
+    </div>
+  </section>
+
+  <!-- ================= ЛИЧНОЕ ================= -->
+  <section class="sec" id="about" aria-labelledby="aboutTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <p class="sec-no">раздел 03 · личное</p>
+          <h2 class="h2" id="aboutTitle">Я не только паспорта изделий</h2>
+        </div>
+        <p class="lead">Фото, привычки и планы. Если пришёл по делу — оно выше по странице. Тут просто я.</p>
+      </div>
+
+      <div class="me-grid">
+        <div class="me-deck reveal" id="meDeck" role="group" aria-label="Мои фото">
+          <figure class="media-item me-card me-card--main" data-slot="me:0" data-kind="photo">
+            <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть фото: Я, портрет">
+              <span class="media-box">
+                <span class="slot" aria-hidden="true"><span class="slot-k">фото · портрет</span><span class="slot-t">Портрет: я, без пафоса</span><span class="slot-n">assets/media/me/</span></span>
+              </span>
+            </button>
+            <figcaption><span class="cap-num">фото 01</span><span class="cap-text">Я, портрет</span></figcaption>
+          </figure>
+          <figure class="media-item me-card me-card--a" data-slot="me:1" data-kind="photo">
+            <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть фото: В цеху или у станка">
+              <span class="media-box">
+                <span class="slot" aria-hidden="true"><span class="slot-k">фото</span><span class="slot-t">В цеху или у станка</span><span class="slot-n">assets/media/me/</span></span>
+              </span>
+            </button>
+            <figcaption><span class="cap-num">фото 02</span><span class="cap-text">В цеху или у станка</span></figcaption>
+          </figure>
+          <figure class="media-item me-card me-card--b" data-slot="me:2" data-kind="photo">
+            <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть фото: За ноутбуком или на хакатоне">
+              <span class="media-box">
+                <span class="slot" aria-hidden="true"><span class="slot-k">фото</span><span class="slot-t">За ноутбуком или на хакатоне</span><span class="slot-n">assets/media/me/</span></span>
+              </span>
+            </button>
+            <figcaption><span class="cap-num">фото 03</span><span class="cap-text">За ноутбуком или на хакатоне</span></figcaption>
+          </figure>
+          <figure class="media-item me-card me-card--c" data-slot="me:3" data-kind="photo">
+            <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть фото: Кадр про хобби — что угодно, что говорит обо мне">
+              <span class="media-box">
+                <span class="slot" aria-hidden="true"><span class="slot-k">фото</span><span class="slot-t">Кадр про хобби — что угодно, что говорит обо мне</span><span class="slot-n">assets/media/me/</span></span>
+              </span>
+            </button>
+            <figcaption><span class="cap-num">фото 04</span><span class="cap-text">Кадр про хобби — что угодно, что говорит обо мне</span></figcaption>
+          </figure>
+          <p class="me-pin" aria-hidden="true">дело № 01 · ferzin</p>
+        </div>
+
+        <div class="me-copy">
+          <p class="me-intro reveal">Коротко: инженер, который пересел за код и не бросил железо. Люблю задачи, где надо и руками подумать, и головой. Здесь — то, чего нет в паспортах изделий.</p>
+
+          <div class="me-cols">
+            <div class="me-col reveal">
+              <h3><span>01</span> Вне работы</h3>
+              <ul class="me-list">
+                <li><b>Железо и станки.</b><span>ЧПУ, трубогиб, слесарка. Не строчки в резюме, а привычка: если деталь можно выточить — интереснее выточить.</span></li>
+                <li><b>Память и мнемотехника.</b><span>Тренирую голову. Тысяча знаков π меньше чем за два часа — личный рекорд, не фокус. Заодно видно, как быстро я учу новое.</span></li>
+                <li><b>Роботы.</b><span>От управления проектами до предиктивной диагностики. Интересно, чтобы железо само понимало, когда ему плохо.</span></li>
+              </ul>
+            </div>
+
+            <div class="me-col reveal">
+              <h3><span>02</span> Куда иду</h3>
+              <ul class="me-list">
+                <li><b>Делать продукты, а не закрывать задачи.</b><span>Хочу, чтобы после меня оставались работающие вещи, которыми пользуются. От идеи и интерфейса до продакшена.</span></li>
+                <li><b>Держать инженерию и ИИ в одной руке.</b><span>Неинтересно выбирать между «руками» и «нейросетью». Хочу быть тем, кто понимает и то и другое.</span></li>
+                <li><b>Вернуться к железу — уже с кодом.</b><span>Следующий шаг — устройства и автоматизация, где код встречается с механикой.</span></li>
+              </ul>
+            </div>
+
+            <div class="me-col reveal">
+              <h3><span>03</span> Что решаю сейчас</h3>
+              <ul class="me-list">
+                <li><b>Заказы: боты, сервисы, дашборды.</b><span>Стартую с прототипа за 24–48 часов. Беру задачи, где важна скорость и чтобы потом не переписывать.</span></li>
+                <li><b>Mind as SYSTEM.</b><span>Свой продукт: развиваю сам, обкатываю на нём подходы к вайб-коду.</span></li>
+                <li><b>Учусь.</b><span>Каждый месяц — что-то новое из железа или ИИ. Без галочки и сертификата ради строчки.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="me-cta reveal">Есть задача под такие руки? <a href="#contact">Напиши — обсудим.</a></p>
+        </div>
+      </div>
+      <div class="vault-extra" data-extra="me" style="margin-top:18px"></div>
+    </div>
+  </section>
+
+  <!-- ================= СТЕК ================= -->
+  <section class="sec" id="stack" aria-labelledby="stackTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <p class="sec-no">раздел 04 · инструменты</p>
+          <h2 class="h2" id="stackTitle">Чем собираю</h2>
+        </div>
+        <p class="lead">Выбираю по задаче, а не по хайпу. Если можно собрать на коленке за вечер — собираю на коленке.</p>
+      </div>
+      <div class="stack-grid reveal">
+        <div class="stack-card">
+          <p class="stack-idx">01 / ФРОНТЕНД</p>
+          <h3>Интерфейсы</h3>
+          <p>Чтобы не стыдно было открыть на телефоне.</p>
+          <ul class="chips">
+            <li>TypeScript</li><li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>HTML/CSS</li><li>анимации</li>
+          </ul>
+        </div>
+        <div class="stack-card">
+          <p class="stack-idx">02 / БЭКЕНД И ДАННЫЕ</p>
+          <h3>API и базы</h3>
+          <p>Чтобы всё не падало, когда пользователей больше двух.</p>
+          <ul class="chips">
+            <li>Python</li><li>FastAPI</li><li>Node.js</li><li>PostgreSQL</li><li>REST / WebSocket</li>
+          </ul>
+        </div>
+        <div class="stack-card">
+          <p class="stack-idx">03 / ИИ И ВАЙБ-КОД</p>
+          <h3>ИИ-инструменты</h3>
+          <p>Ставлю задачу нейросети так, чтобы переделывать пришлось минимум.</p>
+          <ul class="chips">
+            <li>LLM-агенты</li><li>промпт-инжиниринг</li><li>Cursor</li><li>Claude Code</li><li>автоматизация</li>
+          </ul>
+        </div>
+        <div class="stack-card">
+          <p class="stack-idx">04 / ЖЕЛЕЗО И БЕЗОПАСНОСТЬ</p>
+          <h3>Платы, протоколы, станки</h3>
+          <p>Тут я дома: понимаю, что происходит и под капотом устройства, и под капотом сайта.</p>
+          <ul class="chips">
+            <li>C/C++</li><li>Bluetooth LE</li><li>робототехника</li><li>ЧПУ</li><li>кибербезопасность</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= КЕЙСЫ ================= -->
+  <section class="sec" id="cases" aria-labelledby="casesTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <p class="sec-no">раздел 05 · кейсы</p>
+          <h2 class="h2" id="casesTitle">Паспорта изделий</h2>
+        </div>
+        <p class="lead">Шесть штук. В каждом — что болело, что я сделал и чем это подтверждается. Листай галереи, открывай документы.</p>
+      </div>
+
+      <div class="passports">
+
+        <!-- 01 · УМНИК -->
+        <article class="passport passport--umnik reveal" data-case="umnik" aria-labelledby="case-umnik-title">
+          <header class="pp-head">
+            <p class="pp-no">изделие <b>№ 01</b> · грант</p>
+            <ul class="pp-tags"><li>робототехника</li><li>ML</li><li>грант</li></ul>
+          </header>
+          <div class="pp-grid">
+            <div class="pp-media">
+              <div class="gallery" data-gallery="umnik" role="group" aria-label="Фото и документы кейса «Умник 2025»">
+                <figure class="media-item slide" data-slot="umnik:0" data-kind="photo">
+                  <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть фото: Стенд с роботом, на котором снимал телеметрию">
+                    <span class="media-box">
+                      <span class="slot" aria-hidden="true"><span class="slot-k">фото · слот 01</span><span class="slot-t">Стенд с роботом, на котором снимал телеметрию</span><span class="slot-n">assets/media/umnik/</span></span>
+                    </span>
+                  </button>
+                  <figcaption><span class="cap-num">фото 01</span><span class="cap-text">Стенд с роботом, на котором снимал телеметрию</span></figcaption>
+                </figure>
+                <figure class="media-item slide" data-slot="umnik:1" data-kind="photo">
+                  <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть фото: Защита проекта или презентация гранта">
+                    <span class="media-box">
+                      <span class="slot" aria-hidden="true"><span class="slot-k">фото · слот 02</span><span class="slot-t">Защита проекта или презентация гранта</span><span class="slot-n">assets/media/umnik/</span></span>
+                    </span>
+                  </button>
+                  <figcaption><span class="cap-num">фото 02</span><span class="cap-text">Защита проекта или презентация гранта</span></figcaption>
+                </figure>
+                <figure class="media-item slide" data-slot="certs:0" data-kind="cert">
+                  <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть документ: Диплом гранта «Умник 2025»">
+                    <span class="media-box">
+                      <span class="slot" aria-hidden="true"><span class="slot-k">скан · документ</span><span class="slot-t">Диплом гранта «Умник 2025»</span><span class="slot-n">assets/media/certs/</span></span>
+                    </span>
+                  </button>
+                  <figcaption><span class="cap-num">документ</span><span class="cap-text">Диплом гранта «Умник 2025»</span></figcaption>
+                </figure>
+              </div>
+              <div class="gallery-extra" data-extra="umnik"></div>
+            </div>
+            <div class="pp-body">
+              <h3 class="pp-title" id="case-umnik-title">Робот, который жалуется на здоровье заранее</h3>
+              <p class="pp-lead">Промышленный робот ломается внезапно. Обычно в самый неподходящий момент. Я собираю с него телеметрию и строю модель, которая видит износ раньше, чем встанет линия. Проект взял грант «Умник 2025».</p>
+              <div class="schema" aria-hidden="true">
+                <svg class="schema-svg" viewBox="0 0 360 120" focusable="false">
+                  <line x1="10" y1="92" x2="350" y2="92" class="s-grid" stroke-dasharray="4 4"/>
+                  <polyline points="14,70 44,62 74,68 104,52 134,58 164,44 194,52 224,40 254,46 282,30 306,34 328,88" class="s-draw" data-draw/>
+                  <circle cx="328" cy="88" r="11" class="s-ring" data-pulse/>
+                  <circle cx="328" cy="88" r="4" class="s-dot"/>
+                  <text x="12" y="20" class="s-t">ТЕЛЕМЕТРИЯ · 30 ДНЕЙ</text>
+                  <text x="278" y="24" class="s-t s-accent">СТОП?</text>
+                </svg>
+              </div>
+              <dl class="pp-facts">
+                <div><dt>Что болело</dt><dd>Отказ робота — это остановка линии и аврал в три часа ночи.</dd></div>
+                <div><dt>Что сделал</dt><dd>Снимаю данные с робота, ищу в них признаки износа и предсказываю поломку до того, как она случится.</dd></div>
+                <div><dt>Чем подтверждается</dt><dd>Грант «Умник 2025». Диплом — в галерее.</dd></div>
+                <div><dt>Собрано на</dt><dd class="mono">Python · машинное обучение · промышленная робототехника</dd></div>
+                <div><dt>Код</dt><dd><a class="pp-link" href="https://github.com/mariamiwant-stack/foresight" target="_blank" rel="noopener noreferrer">github.com/mariamiwant-stack/foresight ↗</a></dd></div>
+              </dl>
+              <div class="pp-foot"><div class="pp-stamp" aria-hidden="true"><span>Принято</span><small>ОТК · ferzin</small></div><a class="pp-cta" href="#contact">Хочу так же ↗</a></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 · WHITEBIRD -->
+        <article class="passport passport--flip passport--whitebird reveal" data-case="whitebird" aria-labelledby="case-whitebird-title">
+          <header class="pp-head">
+            <p class="pp-no">изделие <b>№ 02</b> · баг-баунти</p>
+            <ul class="pp-tags"><li>кибербез</li><li>Whitebird</li></ul>
+          </header>
+          <div class="pp-grid">
+            <div class="pp-media">
+              <div class="gallery" data-gallery="whitebird" role="group" aria-label="Фото и документы кейса Whitebird">
+                <figure class="media-item slide" data-slot="whitebird:0" data-kind="photo">
+                  <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть фото: Обложка проекта — нашёл дыру в Whitebird">
+                    <span class="media-box">
+                      <span class="slot" aria-hidden="true"><span class="slot-k">фото · слот 01</span><span class="slot-t">Обложка проекта: нашёл дыру в Whitebird</span><span class="slot-n">assets/media/whitebird/</span></span>
+                    </span>
+                  </button>
+                  <figcaption><span class="cap-num">фото 01</span><span class="cap-text">Обложка проекта: нашёл дыру в Whitebird</span></figcaption>
+                </figure>
+                <figure class="media-item slide" data-slot="whitebird:1" data-kind="photo">
+                  <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть фото: Ещё один кадр из разбора">
+                    <span class="media-box">
+                      <span class="slot" aria-hidden="true"><span class="slot-k">фото · слот 02</span><span class="slot-t">Ещё один кадр из разбора</span><span class="slot-n">assets/media/whitebird/</span></span>
+                    </span>
+                  </button>
+                  <figcaption><span class="cap-num">фото 02</span><span class="cap-text">Ещё один кадр из разбора</span></figcaption>
+                </figure>
+                <figure class="media-item slide" data-slot="certs:2" data-kind="cert">
+                  <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть документ: Благодарственное письмо от Whitebird">
+                    <span class="media-box">
+                      <span class="slot" aria-hidden="true"><span class="slot-k">скан · документ</span><span class="slot-t">Благодарственное письмо от Whitebird</span><span class="slot-n">assets/media/certs/</span></span>
+                    </span>
+                  </button>
+                  <figcaption><span class="cap-num">документ</span><span class="cap-text">Благодарственное письмо от Whitebird</span></figcaption>
+                </figure>
+              </div>
+              <div class="gallery-extra" data-extra="whitebird"></div>
+            </div>
+            <div class="pp-body">
+              <h3 class="pp-title" id="case-whitebird-title">Нашёл дыру в Whitebird</h3>
+              <p class="pp-lead">Копался в продукте и наткнулся на баг. Оформил отчёт так, чтобы команда смогла повторить всё у себя. В ответ пришло благодарственное письмо — оно в галерее.</p>
+              <div class="schema" aria-hidden="true">
+                <svg class="schema-svg" viewBox="0 0 360 120" focusable="false">
+                  <defs><pattern id="sDots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.5" fill="var(--muted)"/></pattern></defs>
+                  <rect x="10" y="16" width="340" height="94" fill="url(#sDots)" opacity=".32"/>
+                  <circle cx="236" cy="62" r="15" class="s-ring" stroke-width="2" data-pulse/>
+                  <circle cx="236" cy="62" r="4" class="s-dot"/>
+                  <text x="260" y="66" class="s-t s-accent">тут</text>
+                  <text x="10" y="12" class="s-t">WHITEBIRD · ПОВЕРХНОСТЬ</text>
+                </svg>
+              </div>
+              <dl class="pp-facts">
+                <div><dt>Что болело</dt><dd>В платформе, где на кону деньги пользователей, прятался дефект.</dd></div>
+                <div><dt>Что сделал</dt><dd>Разобрал логику, нашёл уязвимость и расписал воспроизводимый сценарий.</dd></div>
+                <div><dt>Чем подтверждается</dt><dd>Баг подтвердили, прислали благодарственное письмо.</dd></div>
+                <div><dt>Собрано на</dt><dd class="mono">кибербезопасность · анализ веб-приложений</dd></div>
+              </dl>
+              <div class="pp-foot"><div class="pp-stamp" aria-hidden="true"><span>Принято</span><small>ОТК · ferzin</small></div><a class="pp-cta" href="#contact">Хочу так же ↗</a></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 · BLE -->
+        <article class="passport passport--inset passport--ble reveal" data-case="ble" aria-labelledby="case-ble-title">
+          <header class="pp-head">
+            <p class="pp-no">изделие <b>№ 03</b> · свой инструмент</p>
+            <ul class="pp-tags"><li>embedded</li><li>Bluetooth LE</li><li>свой инструмент</li></ul>
+          </header>
+          <div class="pp-grid">
+            <div class="pp-media">
+              <div class="gallery" data-gallery="ble" role="group" aria-label="Фото кейса BLE-сниффера">
+                <figure class="media-item slide" data-slot="ble:0" data-kind="photo">
+                  <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть фото: Обложка проекта — сниффер, живой захват и разбор пакетов">
+                    <span class="media-box">
+                      <span class="slot" aria-hidden="true"><span class="slot-k">фото · слот 01</span><span class="slot-t">Обложка проекта: сниффер, живой захват и разбор пакетов</span><span class="slot-n">assets/media/ble/</span></span>
+                    </span>
+                  </button>
+                  <figcaption><span class="cap-num">фото 01</span><span class="cap-text">Обложка проекта: сниффер, живой захват и разбор пакетов</span></figcaption>
+                </figure>
+                <figure class="media-item slide" data-slot="ble:1" data-kind="photo">
+                  <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть фото: Скриншот захвата пакетов">
+                    <span class="media-box">
+                      <span class="slot" aria-hidden="true"><span class="slot-k">фото · слот 02</span><span class="slot-t">Скриншот захвата пакетов</span><span class="slot-n">assets/media/ble/</span></span>
+                    </span>
+                  </button>
+                  <figcaption><span class="cap-num">фото 02</span><span class="cap-text">Скриншот захвата пакетов</span></figcaption>
+                </figure>
+                <figure class="media-item slide" data-slot="ble:2" data-kind="photo">
+                  <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть фото: Вывод разбора BLE-обмена">
+                    <span class="media-box">
+                      <span class="slot" aria-hidden="true"><span class="slot-k">фото · слот 03</span><span class="slot-t">Вывод разбора BLE-обмена</span><span class="slot-n">assets/media/ble/</span></span>
+                    </span>
+                  </button>
+                  <figcaption><span class="cap-num">фото 03</span><span class="cap-text">Вывод разбора BLE-обмена</span></figcaption>
+                </figure>
+              </div>
+              <div class="gallery-extra" data-extra="ble"></div>
+            </div>
+            <div class="pp-body">
+              <h3 class="pp-title" id="case-ble-title">Сниффер, который подслушивает Bluetooth</h3>
+              <p class="pp-lead">Написал свой BLE-сниффер: ловит рекламные пакеты и обмены, разбирает по протоколу и показывает, кто что кричит в эфире. Иногда это единственный способ понять, почему два устройства не дружат.</p>
+              <div class="schema">
+                <svg class="schema-svg" viewBox="0 0 360 120" aria-hidden="true" focusable="false">
+                  <path d="M10 62 C 26 62, 26 36, 42 36 S 58 88, 74 88 S 90 24, 106 24 S 122 80, 138 80 S 154 46, 170 46 S 186 72, 202 72" class="s-draw" data-draw/>
+                  <g class="ble-view" data-ble="raw" aria-hidden="true">
+                    <text x="218" y="40" class="s-t">1A 3F 82 00 FF 12 7C</text>
+                    <text x="218" y="58" class="s-t">AA 0B 44 9E 01 20 D3</text>
+                    <text x="218" y="76" class="s-t">7F 21 00 6D C4 3B 90</text>
+                  </g>
+                  <g class="ble-view is-off" data-ble="dec" aria-hidden="true">
+                    <text x="218" y="40" class="s-t">ADV · имя: FerzinSensor</text>
+                    <text x="218" y="58" class="s-t">RSSI · −62 dBm</text>
+                    <text x="218" y="76" class="s-t">UUID · 0x180F</text>
+                  </g>
+                  <text x="10" y="112" class="s-t">BLE · 2.4 GHZ · ЗАХВАТ</text>
+                </svg>
+                <div class="schema-ctl" role="group" aria-label="Вид данных сниффера">
+                  <button type="button" class="s-btn" data-ble-btn="raw" aria-pressed="true">сырые байты</button>
+                  <button type="button" class="s-btn" data-ble-btn="dec" aria-pressed="false">разбор</button>
+                </div>
+                <p class="schema-note" id="bleNote" style="padding:0 12px 12px">Как пришло из эфира: сырые байты без пояснений.</p>
+              </div>
+              <dl class="pp-facts">
+                <div><dt>Что болело</dt><dd>Что именно устройства говорят друг другу по BLE, со стороны не видно. А для отладки это важно.</dd></div>
+                <div><dt>Что сделал</dt><dd>Сделал сниффер: захват пакетов, разбор структуры, вывод в читаемом виде.</dd></div>
+                <div><dt>Чем подтверждается</dt><dd>Рабочий инструмент. Скрины вывода — в галерее.</dd></div>
+                <div><dt>Собрано на</dt><dd class="mono">C/C++ · Bluetooth LE · embedded</dd></div>
+                <div><dt>Код</dt><dd><a class="pp-link" href="https://github.com/mariamiwant-stack/gattscope" target="_blank" rel="noopener noreferrer">github.com/mariamiwant-stack/gattscope ↗</a></dd></div>
+              </dl>
+              <div class="pp-foot"><div class="pp-stamp" aria-hidden="true"><span>Принято</span><small>ОТК · ferzin</small></div><a class="pp-cta" href="#contact">Хочу так же ↗</a></div>
+            </div>
+          </div>
+        </article>
+        <!-- 04 · MIND AS SYSTEM -->
+        <article class="passport passport--dossier passport--mind reveal" data-case="mind" aria-labelledby="case-mind-title">
+          <header class="pp-head">
+            <p class="pp-no">изделие <b>№ 04</b> · авторский проект</p>
+            <ul class="pp-tags"><li>свой проект</li><li>продукт</li></ul>
+          </header>
+          <div class="pp-grid">
+            <div class="pp-media">
+              <div class="gallery" data-gallery="mind" role="group" aria-label="Скриншоты Mind as SYSTEM">
+                <figure class="media-item slide" data-slot="mind:0" data-kind="photo">
+                  <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть фото: Экран Mind as SYSTEM: курс «Память как система», 12 уроков, прогресс 75%">
+                    <span class="media-box">
+                      <span class="slot" aria-hidden="true"><span class="slot-k">скрин · слот 01</span><span class="slot-t">Экран Mind as SYSTEM: курс «Память как система», 12 уроков, прогресс 75%</span><span class="slot-n">assets/media/mind/</span></span>
+                    </span>
+                  </button>
+                  <figcaption><span class="cap-num">скрин 01</span><span class="cap-text">Экран Mind as SYSTEM: курс «Память как система», 12 уроков, прогресс 75%</span></figcaption>
+                </figure>
+                <figure class="media-item slide" data-slot="mind:1" data-kind="photo">
+                  <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть фото: Ещё один экран или схема узлов">
+                    <span class="media-box">
+                      <span class="slot" aria-hidden="true"><span class="slot-k">скрин · слот 02</span><span class="slot-t">Ещё один экран или схема узлов</span><span class="slot-n">assets/media/mind/</span></span>
+                    </span>
+                  </button>
+                  <figcaption><span class="cap-num">скрин 02</span><span class="cap-text">Ещё один экран или схема узлов</span></figcaption>
+                </figure>
+                <figure class="media-item slide" data-slot="mind:2" data-kind="photo">
+                  <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть фото: Как это выглядит в работе">
+                    <span class="media-box">
+                      <span class="slot" aria-hidden="true"><span class="slot-k">скрин · слот 03</span><span class="slot-t">Как это выглядит в работе</span><span class="slot-n">assets/media/mind/</span></span>
+                    </span>
+                  </button>
+                  <figcaption><span class="cap-num">скрин 03</span><span class="cap-text">Как это выглядит в работе</span></figcaption>
+                </figure>
+              </div>
+              <div class="gallery-extra" data-extra="mind"></div>
+            </div>
+            <div class="pp-body">
+              <h3 class="pp-title" id="case-mind-title">Mind as SYSTEM — система, которую собираю себе</h3>
+              <p class="pp-lead">Личный проект: «Память как система» — курс мнемотехник, 6 модулей и 12 уроков по 15 минут, оффлайн. Придумываю, как он должен работать, рисую интерфейс и собираю по кускам. ИИ помогает перебирать варианты, но что и зачем — решаю сам.</p>
+              <div class="schema">
+                <svg class="schema-svg" viewBox="0 0 360 120" aria-hidden="true" focusable="false">
+                  <g class="s-line" data-draw>
+                    <line x1="180" y1="62" x2="82" y2="34"/>
+                    <line x1="180" y1="62" x2="282" y2="32"/>
+                    <line x1="180" y1="62" x2="90" y2="96"/>
+                    <line x1="180" y1="62" x2="278" y2="94"/>
+                  </g>
+                  <g class="mind-node" data-node="ideas"><circle cx="82" cy="34" r="22" class="s-node"/><text x="82" y="38" class="s-t s-center">ИДЕИ</text></g>
+                  <g class="mind-node" data-node="code"><circle cx="282" cy="32" r="24" class="s-node"/><text x="282" y="36" class="s-t s-center">КОД</text></g>
+                  <g class="mind-node" data-node="auto"><circle cx="90" cy="96" r="22" class="s-node"/><text x="90" y="100" class="s-t s-center">АВТО</text></g>
+                  <g class="mind-node" data-node="ai"><circle cx="278" cy="94" r="21" class="s-node"/><text x="278" y="98" class="s-t s-center">ИИ</text></g>
+                  <g class="mind-node is-on" data-node="system"><circle cx="180" cy="62" r="28" class="s-node s-node--core"/><text x="180" y="66" class="s-t s-center s-core-t">SYSTEM</text></g>
+                </svg>
+                <div class="schema-ctl" role="group" aria-label="Узлы схемы Mind as SYSTEM" style="padding:0 12px">
+                  <button type="button" class="s-btn mind-btn" data-node="ideas" aria-pressed="false" data-text="То, с чего начинается любая задача: разрозненные мысли, сведённые в одну структуру.">идеи</button>
+                  <button type="button" class="s-btn mind-btn" data-node="code" aria-pressed="false" data-text="Куски кода, из которых собирается целое. Нейросеть пишет черновик, я проверяю.">код</button>
+                  <button type="button" class="s-btn mind-btn" data-node="auto" aria-pressed="false" data-text="Автоматизация, которая снимает рутину и не даёт забыть про важное.">авто</button>
+                  <button type="button" class="s-btn mind-btn" data-node="ai" aria-pressed="false" data-text="ИИ-инструменты, которыми ускоряю сборку. Решения всё равно за мной.">ИИ</button>
+                  <button type="button" class="s-btn mind-btn" data-node="system" aria-pressed="true" data-text="Мой личный проект целиком: система, которую проектирую и собираю сам.">система</button>
+                </div>
+                <p class="schema-note" id="mindNote" style="padding:8px 12px 12px">Мой личный проект целиком: система, которую проектирую и собираю сам.</p>
+              </div>
+              <dl class="pp-facts">
+                <div><dt>Что болело</dt><dd>Готовые сервисы диктуют, как думать и работать. Мне нужна была своя логика.</dd></div>
+                <div><dt>Что сделал</dt><dd>Продумал структуру, интерфейс и архитектуру, собираю и развиваю через вайб-код.</dd></div>
+                <div><dt>Чем подтверждается</dt><dd>Живой проект, развиваю его сам. Скрины — в галерее.</dd></div>
+                <div><dt>Собрано на</dt><dd class="mono">веб-стек · ИИ-агенты · автоматизация</dd></div>
+              </dl>
+              <div class="pp-foot"><div class="pp-stamp" aria-hidden="true"><span>Принято</span><small>ОТК · ferzin</small></div><a class="pp-cta" href="#contact">Хочу так же ↗</a></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05 · YOOKASSA -->
+        <article class="passport passport--strip passport--yookassa reveal" data-case="yookassa" aria-labelledby="case-yookassa-title">
+          <header class="pp-head">
+            <p class="pp-no">изделие <b>№ 05</b> · хакатон</p>
+            <ul class="pp-tags"><li>хакатон</li><li>B2B</li><li>платежи</li></ul>
+          </header>
+          <div class="pp-schema-full">
+            <div class="schema" aria-hidden="true">
+              <svg class="schema-svg" viewBox="0 0 360 120" focusable="false">
+                <rect x="10" y="36" width="92" height="50" rx="8" class="s-box"/>
+                <text x="56" y="58" class="s-t s-center">B2B</text>
+                <text x="56" y="74" class="s-t s-center">СЧЁТ</text>
+                <line x1="108" y1="61" x2="244" y2="61" class="s-line" stroke-dasharray="5 5"/>
+                <g class="pay-token"><circle cx="0" cy="0" r="11" class="s-dot"/><text x="0" y="4" class="s-t s-center s-ink">₽</text></g>
+                <rect x="252" y="36" width="98" height="50" rx="8" class="s-box s-box--accent"/>
+                <text x="301" y="58" class="s-t s-center s-ink">ОПЛАЧЕНО</text>
+                <text x="301" y="74" class="s-t s-center s-ink">чек № 042</text>
+                <text x="10" y="22" class="s-t">ХАКАТОН · YOOKASSA</text>
+              </svg>
+            </div>
+          </div>
+          <div class="pp-grid">
+            <div class="pp-media">
+              <div class="gallery" data-gallery="yookassa" role="group" aria-label="Фото и скриншоты кейса ЮKassa">
+                <figure class="media-item slide" data-slot="yookassa:0" data-kind="photo">
+                  <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть фото: Фото с хакатона ЮKassa">
+                    <span class="media-box">
+                      <span class="slot" aria-hidden="true"><span class="slot-k">фото · слот 01</span><span class="slot-t">Фото с хакатона ЮKassa</span><span class="slot-n">assets/media/yookassa/</span></span>
+                    </span>
+                  </button>
+                  <figcaption><span class="cap-num">фото 01</span><span class="cap-text">Фото с хакатона ЮKassa</span></figcaption>
+                </figure>
+                <figure class="media-item slide" data-slot="yookassa:1" data-kind="photo">
+                  <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть фото: Скрин прототипа или схема платежа">
+                    <span class="media-box">
+                      <span class="slot" aria-hidden="true"><span class="slot-k">скрин · слот 02</span><span class="slot-t">Скрин прототипа или схема платежа</span><span class="slot-n">assets/media/yookassa/</span></span>
+                    </span>
+                  </button>
+                  <figcaption><span class="cap-num">скрин 02</span><span class="cap-text">Скрин прототипа или схема платежа</span></figcaption>
+                </figure>
+              </div>
+              <div class="gallery-extra" data-extra="yookassa"></div>
+            </div>
+            <div class="pp-body">
+              <h3 class="pp-title" id="case-yookassa-title">Платёжка для бизнеса за время хакатона</h3>
+              <p class="pp-lead">Хакатон ЮKassa для B2B. Собрал прототип платёжного сценария: счета, статусы, интеграции. В потребительских платежах всё кажется простым, пока не посмотришь на B2B.</p>
+              <dl class="pp-facts" style="margin-top:8px">
+                <div><dt>Что болело</dt><dd>У бизнес-платежей куча состояний: счёт, оплата, возврат, статус. Всё это должно сойтись.</dd></div>
+                <div><dt>Что сделал</dt><dd>Спроектировал сценарий и собрал прототип на API ЮKassa вместе с командой.</dd></div>
+                <div><dt>Чем подтверждается</dt><dd>Прототип показали на хакатоне. Фото и скрин — в галерее.</dd></div>
+                <div><dt>Собрано на</dt><dd class="mono">API ЮKassa · бэкенд · продуктовая логика</dd></div>
+              </dl>
+              <div class="pp-foot"><div class="pp-stamp" aria-hidden="true"><span>Принято</span><small>ОТК · ferzin</small></div><a class="pp-cta" href="#contact">Хочу так же ↗</a></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 06 · ADVANCE -->
+        <article class="passport passport--tape passport--advance reveal" data-case="advance" aria-labelledby="case-advance-title">
+          <header class="pp-head">
+            <p class="pp-no">изделие <b>№ 06</b> · не про код</p>
+            <ul class="pp-tags"><li>мнемотехника</li><li>рекорд</li></ul>
+          </header>
+          <div class="pp-grid">
+            <div class="pp-media">
+              <div class="gallery gallery--row" data-gallery="advance" role="group" aria-label="Документы кейса «Advance»">
+                <figure class="media-item slide" data-slot="advance:0" data-kind="photo">
+                  <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть фото: Лист с цифрами π, если сохранился">
+                    <span class="media-box">
+                      <span class="slot" aria-hidden="true"><span class="slot-k">фото · слот 01</span><span class="slot-t">Лист с цифрами π — если сохранился</span><span class="slot-n">assets/media/advance/</span></span>
+                    </span>
+                  </button>
+                  <figcaption><span class="cap-num">фото 01</span><span class="cap-text">Лист с цифрами π — если сохранился</span></figcaption>
+                </figure>
+                <figure class="media-item slide" data-slot="certs:1" data-kind="cert">
+                  <button type="button" class="media-open" aria-haspopup="dialog" aria-label="Открыть документ: Диплом школы мнемотехник «Advance»">
+                    <span class="media-box">
+                      <span class="slot" aria-hidden="true"><span class="slot-k">скан · документ</span><span class="slot-t">Диплом школы мнемотехник «Advance»</span><span class="slot-n">assets/media/certs/</span></span>
+                    </span>
+                  </button>
+                  <figcaption><span class="cap-num">документ</span><span class="cap-text">Диплом школы мнемотехник «Advance»</span></figcaption>
+                </figure>
+              </div>
+              <div class="gallery-extra" data-extra="advance"></div>
+            </div>
+            <div class="pp-body">
+              <h3 class="pp-title" id="case-advance-title">Тысяча знаков π меньше чем за два часа</h3>
+              <p class="pp-lead">Школа мнемотехник «Advance», поток из ста человек. Я вышел лучшим, воспроизведя тысячу знаков числа π меньше чем за два часа. К коду отношения не имеет. Зато честно про то, как я учусь.</p>
+              <div class="schema" aria-hidden="true">
+                <svg class="schema-svg" viewBox="0 0 360 120" focusable="false">
+                  <text x="10" y="48" class="s-pi" data-pi>3.1415926535897932</text>
+                  <text x="10" y="76" class="s-pi" data-pi>3846264338327950</text>
+                  <text x="10" y="104" class="s-pi" data-pi>2884197169399375</text>
+                  <text x="10" y="18" class="s-t">1000 ЗНАКОВ · &lt; 2 ЧАСОВ</text>
+                </svg>
+              </div>
+              <dl class="pp-facts">
+                <div><dt>Что болело</dt><dd>Учить много и быстро, не превращая голову в кашу.</dd></div>
+                <div><dt>Что сделал</dt><dd>Разобрался в мнемотехниках и прогнал по ним тысячу цифр.</dd></div>
+                <div><dt>Чем подтверждается</dt><dd>Первое место из ста. Диплом — в галерее.</dd></div>
+                <div><dt>Навык</dt><dd>Скорость обучения. Тот же вайб-код, только для памяти.</dd></div>
+              </dl>
+              <div class="pp-foot"><div class="pp-stamp" aria-hidden="true"><span>Принято</span><small>ОТК · ferzin</small></div><a class="pp-cta" href="#contact">Хочу так же ↗</a></div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="repos reveal" aria-label="Ещё код на GitHub">
+        <p class="repos-title">Ещё код на GitHub — <a href="https://github.com/mariamiwant-stack" target="_blank" rel="noopener noreferrer">github.com/mariamiwant-stack</a></p>
+        <div class="repos-grid">
+          <a class="repo" href="https://github.com/mariamiwant-stack/blindfuzz" target="_blank" rel="noopener noreferrer"><span class="repo-name">blindfuzz</span><span class="repo-lang">Python</span><span class="repo-desc">Фаззер EVM-контрактов для поиска уязвимостей</span></a>
+          <a class="repo" href="https://github.com/mariamiwant-stack/reconflow" target="_blank" rel="noopener noreferrer"><span class="repo-name">reconflow</span><span class="repo-lang">Python</span><span class="repo-desc">Поиск эндпоинтов и оценка WAF</span></a>
+          <a class="repo" href="https://github.com/mariamiwant-stack/servscope" target="_blank" rel="noopener noreferrer"><span class="repo-name">servscope</span><span class="repo-lang">JavaScript</span><span class="repo-desc">Фингерпринтинг серверов и поиск origin IP</span></a>
+          <a class="repo" href="https://github.com/mariamiwant-stack/trueorigin" target="_blank" rel="noopener noreferrer"><span class="repo-name">trueorigin</span><span class="repo-lang">JavaScript</span><span class="repo-desc">Исследование origin-инфраструктуры</span></a>
+          <a class="repo" href="https://github.com/mariamiwant-stack/pipeforge" target="_blank" rel="noopener noreferrer"><span class="repo-name">pipeforge</span><span class="repo-lang">TypeScript</span><span class="repo-desc">Визуальный редактор спецификаций мульти-агентных пайплайнов</span></a>
+          <a class="repo" href="https://github.com/mariamiwant-stack/precarious" target="_blank" rel="noopener noreferrer"><span class="repo-name">precarious</span><span class="repo-lang">TypeScript</span><span class="repo-desc">Кооперативная физическая игра в браузере</span></a>
+          <a class="repo" href="https://github.com/mariamiwant-stack/fathom" target="_blank" rel="noopener noreferrer"><span class="repo-name">fathom</span><span class="repo-lang">HTML</span><span class="repo-desc">Диалоговая нарративная игра</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= УСЛУГИ И УСЛОВИЯ ================= -->
+  <section class="sec" id="services" aria-labelledby="servicesTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <p class="sec-no">раздел 06 · что можно заказать</p>
+          <h2 class="h2" id="servicesTitle">Ставка одна. Задачи — разные</h2>
+        </div>
+        <p class="lead">1 500 ₽ в час. Объём и сроки согласуем до старта: говорю, сколько займёт, — ты решаешь. Без «пакетов» с непонятной начинкой.</p>
+      </div>
+
+      <div class="rate-bar reveal">
+        <div class="rate-main">
+          <span class="rate-num">1 500 ₽</span>
+          <span class="rate-unit">/ час</span>
+        </div>
+        <ul class="rate-notes">
+          <li>объём и сроки — до старта</li>
+          <li>прототип за 24–48 часов</li>
+          <li>код и инструкция на выходе</li>
+          <li>первые 20 минут разбора — бесплатно</li>
+        </ul>
+      </div>
+
+      <div class="svc-grid reveal">
+        <div class="svc-card">
+          <p class="svc-idx">01</p>
+          <h3>Лендинги и промо-страницы</h3>
+          <p>Одна страница, которая объясняет продукт и собирает заявки. Собираю с нуля или переделываю существующую.</p>
+          <a class="svc-link" href="#contact">Обсудить задачу ↗</a>
+        </div>
+        <div class="svc-card">
+          <p class="svc-idx">02</p>
+          <h3>Telegram-боты и автоматизация</h3>
+          <p>Боты для заявок, уведомлений и рутины. Подключаю к таблицам, CRM и API, чтобы работало без ручных действий.</p>
+          <a class="svc-link" href="#contact">Обсудить задачу ↗</a>
+        </div>
+        <div class="svc-card">
+          <p class="svc-idx">03</p>
+          <h3>MVP и веб-сервисы</h3>
+          <p>От идеи до работающего продукта: интерфейс, бэкенд, база, деплой. Первым делом — прототип, чтобы было что показать.</p>
+          <a class="svc-link" href="#contact">Обсудить задачу ↗</a>
+        </div>
+        <div class="svc-card">
+          <p class="svc-idx">04</p>
+          <h3>Аудит и ускорение с ИИ</h3>
+          <p>Смотрю чужой код и процессы: где ИИ сэкономит часы, а где нет. На выходе — план и оценка в часах.</p>
+          <a class="svc-link" href="#contact">Обсудить задачу ↗</a>
+        </div>
+      </div>
+
+      <div class="audience reveal">
+        <p class="aud-title">Кому подхожу</p>
+        <ul class="aud-list">
+          <li><b>Основателю или продукту.</b> MVP, прототипы и автоматизация за дни, а не месяцы.</li>
+          <li><b>Рекрутеру или тимлиду.</b> PDF-резюме, стек и открытый код на GitHub — ссылки в контакте.</li>
+          <li><b>Бизнесу.</b> Лендинги, боты и дашборды по одной понятной ставке — 1 500 ₽/час.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ПРОЦЕСС ================= -->
+  <section class="sec" id="process" aria-labelledby="processTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <p class="sec-no">раздел 07 · процесс</p>
+          <h2 class="h2" id="processTitle">Как всё проходит</h2>
+        </div>
+        <p class="lead">Без тайных этапов. Работающий продукт ты видишь с первого дня.</p>
+      </div>
+      <ol class="steps reveal">
+        <li>
+          <span class="step-n">01</span>
+          <h3>Бриф</h3>
+          <span class="step-time">30 минут</span>
+          <p>Созвон или переписка. Выясняем, что реально нужно, а не что написано в ТЗ. Сразу договариваемся, что считаем готовым.</p>
+        </li>
+        <li>
+          <span class="step-n">02</span>
+          <h3>Прототип</h3>
+          <span class="step-time">24–48 часов</span>
+          <p>Присылаю ссылку на прототип. Не картинки — можно потыкать.</p>
+        </li>
+        <li>
+          <span class="step-n">03</span>
+          <h3>Итерации</h3>
+          <span class="step-time">короткими циклами</span>
+          <p>Правим по очереди. Рутина уходит ИИ, вкус и решения остаются за мной.</p>
+        </li>
+        <li>
+          <span class="step-n">04</span>
+          <h3>Сдача</h3>
+          <span class="step-time">запуск и передача</span>
+          <p>Выкладываю, отдаю код и инструкцию. Дальше — поддержка или обучение твоей команды.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= КОНСОЛЬ ================= -->
+  <section class="sec" id="console" aria-labelledby="consoleTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <p class="sec-no">раздел 08 · консоль</p>
+          <h2 class="h2" id="consoleTitle">Потыкай, тут всё по-настоящему</h2>
+        </div>
+        <p class="lead">Консоль работает прямо на странице. Набери команду или жми на кнопку — что написано, то и сделано.</p>
+      </div>
+      <div class="cli reveal">
+        <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><b>ferzin@dev — console</b></div>
+        <div class="cli-out" id="cliOut" role="log" aria-live="polite" aria-label="Вывод консоли"></div>
+        <form class="cli-form" id="cmdForm" autocomplete="off">
+          <label class="visually-hidden" for="cmdInput">Команда для консоли</label>
+          <span class="cli-prompt" aria-hidden="true">ferzin@dev:~$</span>
+          <input id="cmdInput" name="cmd" type="text" placeholder="help" spellcheck="false" autocapitalize="off" autocorrect="off">
+          <button class="btn btn-primary" type="submit">Выполнить</button>
+        </form>
+      </div>
+      <div class="cli-chips" role="group" aria-label="Быстрые команды">
+        <button type="button" class="chip" data-cmd="help">help</button>
+        <button type="button" class="chip" data-cmd="whoami">whoami</button>
+        <button type="button" class="chip" data-cmd="stack">stack</button>
+        <button type="button" class="chip" data-cmd="cases">cases</button>
+        <button type="button" class="chip" data-cmd="media">media</button>
+        <button type="button" class="chip" data-cmd="certs">certs</button>
+        <button type="button" class="chip" data-cmd="contact">contact</button>
+        <button type="button" class="chip" data-cmd="vibe">vibe</button>
+        <button type="button" class="chip" data-cmd="clear">clear</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ПРИНЦИПЫ ================= -->
+  <section class="sec" id="principles" aria-labelledby="principlesTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <p class="sec-no">раздел 09 · правила</p>
+          <h2 class="h2" id="principlesTitle">Четыре вещи, которые не нарушаю</h2>
+        </div>
+        <p class="lead">Даже когда горит срок. Особенно когда горит срок.</p>
+      </div>
+      <div class="principles reveal">
+        <div class="principle">
+          <h3>Сначала работает, <span>потом красиво</span></h3>
+          <p>Прототип, который можно нажать, полезнее двадцати слайдов. Красоту наводим вторым шагом — но обязательно.</p>
+        </div>
+        <div class="principle">
+          <h3>ИИ пишет, <span>я отвечаю</span></h3>
+          <p>Нейросеть — быстрый наборщик. Архитектура, безопасность и ответы «почему тут так» — на мне.</p>
+        </div>
+        <div class="principle">
+          <h3>Без <span>костылей</span></h3>
+          <p>Сломалось — ищу причину. Заклеить скотчем и забыть — не мой метод.</p>
+        </div>
+        <div class="principle">
+          <h3>Быстро <span>не значит грязно</span></h3>
+          <p>Скорость не отменяет нормальный код. Через полгода его откроет кто-то другой — или я сам.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= КОНТАКТ ================= -->
+  <section class="sec" id="contact" aria-labelledby="contactTitle">
+    <div class="container">
+      <div class="contact-box reveal">
+        <p class="sec-no">раздел 10 · контакт</p>
+        <h2 class="h2" id="contactTitle">Что нужно собрать?</h2>
+        <p class="lead">Напиши в Telegram или собери заявку ниже: что за задача, когда нужно, что уже есть. Отвечу и скажу, с чего начнём. Первые 20 минут разбора — бесплатно, дальше — 1 500 ₽/час, объём и сроки согласуем до старта.</p>
+        <a class="mail" href="https://t.me/ferzon_club" target="_blank" rel="noopener noreferrer">@ferzon_club</a>
+        <div class="contact-actions">
+          <a class="btn btn-primary magnet" href="https://t.me/ferzon_club" target="_blank" rel="noopener noreferrer">Написать в Telegram ↗</a>
+          <a class="btn btn-ghost" href="mailto:f.ilyaspb@yandex.ru?subject=%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20%D1%81%20%D0%BF%D0%BE%D1%80%D1%82%D1%84%D0%BE%D0%BB%D0%B8%D0%BE%20ferzin">На почту</a>
+          <button class="btn btn-ghost" type="button" id="copyMail">Скопировать почту</button>
+          <a class="btn btn-ghost" id="resumeLink" href="assets/ferzin-resume.pdf" download="ferzin-resume.pdf" data-resume>Скачать резюме PDF ↓</a>
+        </div>
+        <p class="copy-note" id="copyNote" role="status"></p>
+        <p class="contact-gh">Почта: <a href="mailto:f.ilyaspb@yandex.ru">f.ilyaspb@yandex.ru</a> · Telegram: <a href="https://t.me/ferzon_club" target="_blank" rel="noopener noreferrer">@ferzon_club</a> · Код: <a href="https://github.com/mariamiwant-stack" target="_blank" rel="noopener noreferrer">github.com/mariamiwant-stack</a></p>
+
+        <form class="lead-form" id="leadForm" novalidate aria-labelledby="leadFormTitle">
+          <p class="form-title" id="leadFormTitle">Или собери заявку здесь — отправишь одним сообщением</p>
+          <div class="form-row">
+            <label class="field">Как тебя зовут
+              <input id="fName" name="name" type="text" autocomplete="name" required>
+            </label>
+            <label class="field">Telegram или почта
+              <input id="fContact" name="contact" type="text" required>
+            </label>
+          </div>
+          <label class="field">Что нужно собрать
+            <textarea id="fTask" name="task" rows="4" required placeholder="Например: телеграм-бот для заявок с уведомлениями в чат"></textarea>
+          </label>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Собрать заявку</button>
+          </div>
+          <p class="form-hint" id="formHint" role="status">Форма ничего никуда не отправляет сама: она соберёт текст, а ты отправишь его в Telegram или на почту.</p>
+          <div class="form-result" id="formResult" aria-hidden="true" hidden>
+            <p class="form-result-k">заявка готова — выбери, куда отправить</p>
+            <label class="visually-hidden" for="formText">Текст заявки</label>
+            <textarea class="form-out" id="formText" rows="5" readonly></textarea>
+            <div class="form-actions">
+              <a class="btn btn-primary" id="sendTg" href="https://t.me/ferzon_club" target="_blank" rel="noopener noreferrer">Открыть Telegram ↗</a>
+              <a class="btn btn-ghost" id="sendMail" href="mailto:f.ilyaspb@yandex.ru">Отправить на почту ✉</a>
+              <button class="btn btn-ghost" type="button" id="copyLead">Скопировать текст</button>
+            </div>
+            <p class="copy-note" id="leadCopyNote" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="container foot-in">
+    <span>© 2026 ferzin · дело № 01 · собрано вручную, местами с помощью ИИ</span>
+    <span>
+      <a href="https://t.me/ferzon_club" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <a href="https://github.com/mariamiwant-stack" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="mailto:f.ilyaspb@yandex.ru">Почта</a>
+      <a href="#top">Наверх ↑</a>
+    </span>
+  </div>
+</footer>
+
+<!-- Лайтбокс для фото и документов -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" aria-hidden="true" hidden>
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-panel">
+    <header class="lb-head">
+      <div>
+        <p class="lb-kicker" id="lbKicker">фото из дела</p>
+        <h3 class="lb-title" id="lbTitle">Просмотр</h3>
+      </div>
+      <button type="button" class="lb-close" id="lbClose" aria-label="Закрыть просмотр">Закрыть ✕</button>
+    </header>
+    <div class="lb-stage" id="lbStage"></div>
+    <p class="lb-note" id="lbNote"></p>
+  </div>
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/Flip.min.js"></script>
+<script src="vendor/DrawSVGPlugin.min.js"></script>
+<script src="vendor/Observer.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="assets/media.js"></script>
+<script src="assets/resume-data.js"></script>
+<script src="path.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
