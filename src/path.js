@@ -134,6 +134,24 @@
 
   function say(msg){ if (elLive) elLive.textContent = msg; }
 
+  // Заготовка едет по рельсе через translateX (без layout): позиция = 96% ширины рельсы × прогресс
+  function placeBlank(){
+    if (!elBlank || !elRailTrack) return;
+    var w = elRailTrack.clientWidth || 0;
+    elBlank.style.setProperty('--path-x', (w * 0.96 * (countDone() / TOTAL)).toFixed(1) + 'px');
+  }
+  var blankResizeRaf = 0;
+  window.addEventListener('resize', function(){
+    if (!elBlank) return;
+    // без анимации «переезда» на время ресайза
+    elBlank.style.transition = 'none';
+    placeBlank();
+    if (!blankResizeRaf) blankResizeRaf = window.requestAnimationFrame(function(){
+      blankResizeRaf = 0;
+      elBlank.style.transition = '';
+    });
+  }, { passive: true });
+
   /* ---------- Отрисовка состояния ---------- */
   function paint(){
     var n = countDone(), x = currentXp();
@@ -144,9 +162,11 @@
       elProgress.setAttribute('aria-valuenow', String(n));
       elProgress.setAttribute('aria-valuetext', n + ' из ' + TOTAL + ' станций');
     }
-    var pct = (n / TOTAL) * 100;
-    if (elProgressFill) elProgressFill.style.width = pct + '%';
-    if (elRailTrack) elRailTrack.style.setProperty('--path-fill', (2 + (n / TOTAL) * 96).toFixed(2) + '%');
+    var ratio = n / TOTAL;
+    if (elProgressFill) elProgressFill.style.transform = 'scaleX(' + ratio + ')';
+    if (elRailFill) elRailFill.style.transform = 'scaleX(' + ratio + ')';
+    if (elRailTrack) elRailTrack.style.setProperty('--path-fill', (2 + ratio * 96).toFixed(2) + '%');
+    placeBlank();
     if (elBlank) elBlank.setAttribute('data-progress', String(n));
     ticks.forEach(function(t, i){
       if (PATH_DATA[i]) t.classList.toggle('is-done', !!state.done[PATH_DATA[i].id]);
