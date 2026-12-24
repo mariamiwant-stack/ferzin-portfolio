@@ -917,7 +917,7 @@
     var stage = part ? part.parentNode : null;
     if (!part || !canvas || !stage || !window.THREE || !hasGsap) return;
     var THREE = window.THREE;
-    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setClearColor(0x000000, 0);
 
     var scene = new THREE.Scene();
@@ -960,6 +960,8 @@
     resize();
 
     var target = { x: 0, y: 0 }, tilt = { x: 0, y: 0 }, spin = 0, scrollRot = 0;
+    var lastDraw = 0;
+    var DRAW_MIN = 1000 / 120; // 3D не чаще ~120 Гц: на 240 Гц — каждый второй кадр, визуально то же
     var hero = document.querySelector('.hero');
     if (hero) {
       hero.addEventListener('pointermove', function(e){
@@ -969,10 +971,16 @@
       }, { passive: true });
     }
 
-    function frame(){
-      spin += 0.0065;
-      tilt.x += (target.x - tilt.x) * 0.06;
-      tilt.y += (target.y - tilt.y) * 0.06;
+    function frame(time, deltaTime){
+      // Время, а не «на кадр»: скорость вращения и сглаживание одинаковы на 60/120/240 Гц.
+      var dt = (deltaTime > 0) ? Math.min(deltaTime, 50) : 16.667;
+      spin += 0.0065 * (dt / 16.6667);
+      var k = 1 - Math.pow(1 - 0.06, dt / 16.6667);
+      tilt.x += (target.x - tilt.x) * k;
+      tilt.y += (target.y - tilt.y) * k;
+      var now = time * 1000;
+      if (now - lastDraw < DRAW_MIN - 1) return;
+      lastDraw = now;
       group.rotation.y = spin + tilt.y * 1.5 + scrollRot;
       group.rotation.x = 0.16 + tilt.x;
       renderer.render(scene, camera);
