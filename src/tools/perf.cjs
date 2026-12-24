@@ -27,6 +27,8 @@ const ABLATE_CSS = opt('css', '');
 const PORT = parseInt(opt('port', '9333'), 10);
 const REDUCED = args.includes('--reduced');
 const NO3D = args.includes('--no3d');
+const NO_STORE = args.includes('--no-store');
+const KBD = args.includes('--kbd');
 const TAG = opt('tag', '');
 
 const [VW, VH] = VIEWPORT.split('x').map(n => parseInt(n, 10));
@@ -34,7 +36,8 @@ const SCENARIOS = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6'];
 const ACTIVE = ONLY.length ? ONLY : SCENARIOS;
 
 const PAGE = path.resolve(__dirname, '..', '..', 'portfolio-ferzin.html');
-const TARGET = fs.existsSync(PAGE) ? PAGE : path.resolve(__dirname, '..', 'index.html');
+const FILE_OPT = opt('file', '');
+const TARGET = FILE_OPT ? path.resolve(FILE_OPT) : (fs.existsSync(PAGE) ? PAGE : path.resolve(__dirname, '..', 'index.html'));
 const OUT_FILE = path.join(OUT_DIR, `perf-${VIEWPORT}${UNCAPPED ? '-uncapped' : ''}${TAG ? '-' + TAG : ''}-${Date.now()}.json`);
 
 // ---------- CDP ----------
@@ -119,11 +122,20 @@ function waitPort(port, timeoutMs) {
   });
 }
 
-function killEdge(child) {
+function killEdge(child, profileDir) {
+  // Лаунчер msedge может завершиться раньше «настоящего» браузера, поэтому
+  // надёжнее добить все процессы с нашим временным профилем (только perf-edge-*).
+  if (profileDir) {
+    try {
+      execSync(
+        `powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \\"Name='msedge.exe'\\" | Where-Object { $_.CommandLine -like '*${profileDir}*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"`,
+        { stdio: 'ignore', timeout: 20000, windowsHide: true }
+      );
+    } catch (e) {}
+  }
   if (!child || !child.pid) return;
   try {
-    const t = spawn('taskkill', ['/pid', String(child.pid), '/t', '/f'], { stdio: 'ignore', windowsHide: true });
-    setTimeout(() => { try { child.kill(); } catch (e) {} }, 1500);
+    spawn('taskkill', ['/pid', String(child.pid), '/t', '/f'], { stdio: 'ignore', windowsHide: true });
   } catch (e) {}
 }
 
@@ -162,7 +174,17 @@ const S = {
       }
       await new Promise(r => setTimeout(r, 700));
       const s = Object.assign({scenario:'S2', scrollY: Math.round(window.scrollY), scrollMax: Math.round(max)}, window.__probe.stats());
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      // Наверх — штатным путём страницы (якорь #top → lenis.scrollTo); запасной вариант — колесо вверх
+      const topLink = document.querySelector('a.logo[href="#top"]');
+      if (topLink) topLink.click();
+      await new Promise(r => setTimeout(r, 1900));
+      if (window.scrollY > 5) {
+        let g2 = 0;
+        while (window.scrollY > 5 && g2 < 80) { wheel(-260); await new Promise(r => setTimeout(r, 40)); g2++; }
+        await new Promise(r => setTimeout(r, 700));
+      }
+      s.topAfter = Math.round(window.scrollY);
+      s.partClass = (document.getElementById('part') || {}).className || '';
       return s;
     })();
   })()`,
@@ -180,7 +202,7 @@ const S = {
       }
       hero.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, cancelable: true, clientX: r.left + r.width * 0.5, clientY: r.top + r.height * 0.5, pointerType: 'mouse', pointerId: 1 }));
       await new Promise(res => setTimeout(res, 600));
-      return Object.assign({scenario:'S3'}, window.__probe.stats());
+      return Object.assign({scenario:'S3', startScrollY: Math.round(window.scrollY), partClass: (document.getElementById('part') || {}).className || ''}, window.__probe.stats());
     })();
   })()`,
   S4: `(function(){
@@ -223,6 +245,9 @@ const S = {
         if (!sec) continue;
         const btn = sec.querySelector('.media-open');
         if (!btn) continue;
+        // как пользователь: сначала докручиваем кейс в зону видимости, потом открываем
+        sec.scrollIntoView({ block: 'center', behavior: 'instant' });
+        await sleep(260);
         btn.click();
         await sleep(800);
         document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
@@ -275,6 +300,12 @@ async function main() {
       });
       if (REDUCED) {
         await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+      }
+      if (NO_STORE) {
+        // диагностика: localStorage недоступен (приватный режим/запрет) — страница не должна падать
+        await cdp.send('Page.addScriptToEvaluateOnNewDocument', {
+          source: `(function(){try{Object.defineProperty(window,'localStorage',{configurable:true,get:function(){throw new Error('localStorage disabled');}});}catch(e){}})();`
+        });
       }
       if (NO3D) {
         // диагностика: WebGL-контекст недоступен → initPart3D уходит в эскиз, 3D-рендера нет
@@ -362,7 +393,36 @@ async function main() {
         }
         return out;
       }
-      // baseline of metrics: do a dummy call to get valid structure
+      if (KBD) {
+        // Клавиатурный проход «как человек»: реальные trusted-события через CDP Input
+        const kbd = {};
+        const kpress = async (key, code, vk, text) => {
+          await cdp.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk });
+          if (text) await cdp.send('Input.dispatchKeyEvent', { type: 'char', key, text, unmodifiedText: text });
+          await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk });
+          await new Promise(r => setTimeout(r, 140));
+        };
+        kbd.focusRange = await cdp.evaluate("(function(){var el=document.getElementById('slesarRange'); if(!el) return 'no-el'; el.focus(); return document.activeElement===el;})()");
+        await kpress('ArrowRight', 'ArrowRight', 39);
+        kbd.rangeValue = await cdp.evaluate("(function(){var el=document.getElementById('slesarRange'); return el ? el.value : null;})()");
+        kbd.focusChip = await cdp.evaluate("(function(){var el=document.querySelector('.proto-chip[data-for=\"ui\"]'); if(!el) return 'no-el'; el.focus(); return document.activeElement===el;})()");
+        await kpress('Enter', 'Enter', 13, '\r');
+        kbd.chipPressed = await cdp.evaluate("(function(){var el=document.querySelector('.proto-chip[data-for=\"ui\"]'); return el ? el.getAttribute('aria-pressed') : null;})()");
+        kbd.focusMedia = await cdp.evaluate("(function(){var el=document.querySelector('.passport[data-case=\"ble\"] .media-open'); if(!el) return 'no-el'; el.focus(); return document.activeElement===el;})()");
+        await kpress('Enter', 'Enter', 13, '\r');
+        kbd.lightboxOpen = await cdp.evaluate("(function(){var lb=document.getElementById('lightbox'); return lb ? lb.getAttribute('aria-hidden') : null;})()");
+        kbd.focusAfterOpen = await cdp.evaluate("(function(){return document.activeElement ? (document.activeElement.id || document.activeElement.className) : null;})()");
+        await kpress('Tab', 'Tab', 9);
+        kbd.focusAfterTab = await cdp.evaluate("(function(){return document.activeElement ? (document.activeElement.id || document.activeElement.className) : null;})()");
+        await kpress('Escape', 'Escape', 27);
+        await new Promise(r => setTimeout(r, 350));
+        kbd.lightboxClosed = await cdp.evaluate("(function(){var lb=document.getElementById('lightbox'); return lb ? lb.getAttribute('aria-hidden') : null;})()");
+        kbd.focusReturned = await cdp.evaluate("(function(){var a=document.activeElement; return a ? (a.className||a.id||a.tagName) : null;})()");
+        runOut.kbd = kbd;
+        console.log('KBD ' + JSON.stringify(kbd));
+        // сценарии в kbd-режиме пропускаем
+        ACTIVE.length = 0;
+      }
       for (const sc of ACTIVE) {
         const before = await readMetrics();
         const res = await cdp.evaluate(S[sc], true);
@@ -413,7 +473,7 @@ async function main() {
     } catch (e) {
       runOut.error = String(e && e.message || e);
     } finally {
-      try { killEdge(child); } catch (e) {}
+      try { killEdge(child, profileDir); } catch (e) {}
       await new Promise(r => setTimeout(r, 1000));
       try { fs.rmSync(profileDir, { recursive: true, force: true }); } catch (e) {}
     }
@@ -433,6 +493,7 @@ async function main() {
     runs: RUNS,
     edgeVersion: await getEdgeVersion(),
     scenariosMedian: merged,
+    kbd: results.map(r => r.kbd).filter(Boolean)[0] || null,
     raw: results,
     note: 'Headless Chromium (Edge) — абсолютный FPS в headless ненадёжен, видел лишь относительные медианы; GPU сверять по webgl.renderer.',
   };
