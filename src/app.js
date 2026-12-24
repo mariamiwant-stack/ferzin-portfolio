@@ -445,6 +445,14 @@
     });
   });
 
+  /* ================= Токен в схеме ЮKassa: бесконечная анимация только в зоне видимости ================= */
+  if ('IntersectionObserver' in window && !reduce) {
+    var payIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ en.target.classList.toggle('is-off', !en.isIntersecting); });
+    }, { rootMargin: '80px 0px' });
+    Array.prototype.slice.call(document.querySelectorAll('.pay-token')).forEach(function(el){ payIo.observe(el); });
+  }
+
   /* ================= Мини-консоль ================= */
   var cliOut = document.getElementById('cliOut');
   var cliForm = document.getElementById('cmdForm');
@@ -713,6 +721,9 @@
     if (formResult) formResult.setAttribute('aria-hidden', 'true');
   }
 
+  /* ================= Указатель над hero (подсветка + наклон 3D) ================= */
+  var heroPoint = { nx: null, ny: null };
+
   /* ================= GSAP-сцены ================= */
   if (hasGsap) {
     [window.ScrollTrigger, window.SplitText, window.Flip, window.DrawSVGPlugin, window.Observer].forEach(function(p){
@@ -843,16 +854,33 @@
       });
     }
 
-    /* --- Подсветка hero и магнитные кнопки (desktop) --- */
-    if (fine && !reduce) {
+    /* --- Указатель над hero: подсветка (rAF, через transform) + нормализованные координаты для 3D --- */
+    if (!reduce) {
       var heroEl = document.querySelector('.hero');
       if (heroEl) {
-        heroEl.addEventListener('pointermove', function(e){
+        var glowEl = heroEl.querySelector('.hero-glow');
+        var heroRaf = 0, heroPx = 0, heroPy = 0;
+        var applyHeroPointer = function(){
+          heroRaf = 0;
           var r = heroEl.getBoundingClientRect();
-          heroEl.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
-          heroEl.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+          if (!r.width || !r.height) return;
+          heroPoint.nx = (heroPx - r.left) / r.width;
+          heroPoint.ny = (heroPy - r.top) / r.height;
+          if (glowEl && fine) {
+            // Та же геометрия, что была у radial-gradient at mx my: центр пятна относительно hero
+            glowEl.style.setProperty('--spot-dx', (1.2 * (heroPx - r.left - 0.72 * r.width)).toFixed(1) + 'px');
+            glowEl.style.setProperty('--spot-dy', (0.85 * (heroPy - r.top - 0.10 * r.height)).toFixed(1) + 'px');
+          }
+        };
+        heroEl.addEventListener('pointermove', function(e){
+          heroPx = e.clientX; heroPy = e.clientY;
+          if (!heroRaf) heroRaf = window.requestAnimationFrame(applyHeroPointer);
         }, { passive: true });
       }
+    }
+
+    /* --- Магнитные кнопки (desktop) --- */
+    if (fine && !reduce) {
       Array.prototype.slice.call(document.querySelectorAll('.magnet')).forEach(function(el){
         el.addEventListener('pointermove', function(e){
           var r = el.getBoundingClientRect();
@@ -962,20 +990,16 @@
     var target = { x: 0, y: 0 }, tilt = { x: 0, y: 0 }, spin = 0, scrollRot = 0;
     var lastDraw = 0;
     var DRAW_MIN = 1000 / 120; // 3D не чаще ~120 Гц: на 240 Гц — каждый второй кадр, визуально то же
-    var hero = document.querySelector('.hero');
-    if (hero) {
-      hero.addEventListener('pointermove', function(e){
-        var r = hero.getBoundingClientRect();
-        target.y = ((e.clientX - r.left) / r.width - 0.5) * 0.8;
-        target.x = ((e.clientY - r.top) / r.height - 0.5) * 0.35;
-      }, { passive: true });
-    }
 
     function frame(time, deltaTime){
       // Время, а не «на кадр»: скорость вращения и сглаживание одинаковы на 60/120/240 Гц.
       var dt = (deltaTime > 0) ? Math.min(deltaTime, 50) : 16.667;
       spin += 0.0065 * (dt / 16.6667);
       var k = 1 - Math.pow(1 - 0.06, dt / 16.6667);
+      if (heroPoint.nx != null) {
+        target.y = (heroPoint.nx - 0.5) * 0.8;
+        target.x = (heroPoint.ny - 0.5) * 0.35;
+      }
       tilt.x += (target.x - tilt.x) * k;
       tilt.y += (target.y - tilt.y) * k;
       var now = time * 1000;
