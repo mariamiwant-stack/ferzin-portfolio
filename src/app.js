@@ -75,9 +75,16 @@
     var seen = {};
     Array.prototype.slice.call(document.querySelectorAll('[data-slot^="' + group + ':"]')).forEach(function(el){
       var idx = el.getAttribute('data-slot').split(':')[1];
-      if (idx !== undefined) seen[idx] = true;
+      if (/^\d+$/.test(idx || '')) seen[idx] = true;
     });
     return Object.keys(seen).length;
+  }
+  // Файлы блока «ещё»: помеченные extra или лежащие за пределами числа слотов
+  function mediaExtras(group){
+    var slots = slotCount(group);
+    return mediaList(group).filter(function(file, i){
+      return !!file && (file.extra || i >= slots);
+    });
   }
   function makeImg(file, alt){
     var img = document.createElement('img');
@@ -97,7 +104,7 @@
     var group = parts[0], idx = parseInt(parts[1], 10);
     if (isNaN(idx)) return;
     var file = mediaList(group)[idx];
-    if (!file) return;
+    if (!file || file.extra) return;
     var box = item.querySelector('.media-box');
     if (!box) return;
     var cap = item.querySelector('.cap-text');
@@ -109,8 +116,8 @@
   GROUPS.forEach(function(g){
     var holder = document.querySelector('[data-extra="' + g[0] + '"]');
     if (!holder) return;
-    var slots = slotCount(g[0]);
-    mediaList(g[0]).slice(slots).forEach(function(file, i){
+    mediaExtras(g[0]).forEach(function(file, i){
+      var label = file.cap || file.name;
       var fig = document.createElement('figure');
       fig.className = 'media-item media-item--extra';
       fig.setAttribute('data-kind', g[0] === 'certs' ? 'cert' : 'photo');
@@ -119,10 +126,10 @@
       btn.type = 'button';
       btn.className = 'media-open';
       btn.setAttribute('aria-haspopup', 'dialog');
-      btn.setAttribute('aria-label', 'Открыть: ' + file.name);
+      btn.setAttribute('aria-label', 'Открыть: ' + label);
       var box = document.createElement('span');
       box.className = 'media-box';
-      box.appendChild(makeImg(file, file.name));
+      box.appendChild(makeImg(file, label));
       btn.appendChild(box);
       var cap = document.createElement('figcaption');
       var num = document.createElement('span');
@@ -130,7 +137,7 @@
       num.textContent = 'файл';
       var txt = document.createElement('span');
       txt.className = 'cap-text';
-      txt.textContent = file.name;
+      txt.textContent = label;
       cap.appendChild(num); cap.appendChild(txt);
       fig.appendChild(btn); fig.appendChild(cap);
       holder.appendChild(fig);
@@ -507,8 +514,8 @@
         var totalSlots = 0, totalFiles = 0;
         GROUPS.forEach(function(g){
           if (g[0] === 'certs') return;
-          var files = mediaList(g[0]).length;
           var slots = slotCount(g[0]);
+          var files = mediaList(g[0]).filter(function(f, i){ return !!f && !f.extra && i < slots; }).length;
           totalSlots += slots; totalFiles += files;
           print(pad(g[0], 11) + ' слотов ' + slots + ' · файлов ' + files + (files ? '' : ' — ждёт фото'), files ? 'ok' : 'dim');
         });
@@ -523,7 +530,8 @@
           var has = !!list[i];
           print('  certs:' + i + '  ' + t + ' — ' + (has ? 'на месте (' + list[i].name + ')' : 'ждёт файл'), has ? '' : 'dim');
         });
-        if (list.length > titles.length) print('  ещё файлов в папке certs: ' + (list.length - titles.length), 'dim');
+        var extraCount = mediaExtras('certs').length;
+        if (extraCount) print('  ещё файлов в папке certs: ' + extraCount, 'dim');
       },
       me: function(){
         print('личное — в разделе «Личное»: фото, привычки, планы.', 'ok');
