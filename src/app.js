@@ -129,6 +129,8 @@
       btn.setAttribute('aria-label', 'Открыть: ' + label);
       var box = document.createElement('span');
       box.className = 'media-box';
+      // Фото в «ещё»: подложка-амбиент из того же кадра (размывается в CSS) — вместо серых полей по краям
+      if (g[0] !== 'certs' && file.src) box.style.setProperty('--bg', 'url("' + file.src + '")');
       box.appendChild(makeImg(file, label));
       btn.appendChild(box);
       var cap = document.createElement('figcaption');
